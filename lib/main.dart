@@ -1,6 +1,9 @@
-import 'package:material_ui/material_ui.dart';
-import 'package:flutter/material.dart' as material;
+import 'package:flutter/material.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:get/get.dart';
+
+import 'package:grauation_project/core/utils/AppScale.dart';
+import 'package:grauation_project/core/theme/theme.dart';
 
 void main() {
   runApp(const MyApp());
@@ -9,17 +12,29 @@ void main() {
 class MyApp extends StatelessWidget {
   const MyApp({super.key});
 
-  // This widget is the root of your application.
   @override
   Widget build(BuildContext context) {
     return GetMaterialApp(
-      title: 'Flutter Demo',
-      theme: material.ThemeData(
-        colorScheme: material.ColorScheme.fromSeed(
-          seedColor: material.Colors.deepPurple,
-        ),
-      ),
-      home: const MyHomePage(title: 'Flutter Demo Home Page'),
+      title: 'Graduation Project',
+      theme: ThemeData.from(colorScheme: AppTheme.light.colorScheme),
+      locale: const Locale('ar'),
+      supportedLocales: const [Locale('ar'), Locale('en')],
+      localizationsDelegates: const [
+        GlobalMaterialLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
+      ],
+      builder: (context, child) {
+        final scale = AppScale.of(context);
+        final theme = Theme.of(context);
+        return Theme(
+          data: theme.copyWith(
+            textTheme: theme.textTheme.apply(fontSizeFactor: scale),
+          ),
+          child: child!,
+        );
+      },
+      home: const MyHomePage(title: 'الرئيسية'),
     );
   }
 }
@@ -35,24 +50,17 @@ class MyHomePage extends StatefulWidget {
 class _MyHomePageState extends State<MyHomePage> {
   int _counter = 0;
 
-  void _incrementCounter() {
-    setState(() {
-      _counter++;
-    });
-  }
+  void _incrementCounter() => setState(() => _counter++);
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        backgroundColor: Theme.of(context).colorScheme.inversePrimary,
-        title: Text(widget.title),
-      ),
+      appBar: AppBar(title: Text(widget.title)),
       body: Center(
         child: Column(
-          mainAxisAlignment: .center,
+          mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            const Text('You have pushed the button this many times:'),
+            const Text('عدد الضغطات:'),
             Text(
               '$_counter',
               style: Theme.of(context).textTheme.headlineMedium,
@@ -62,7 +70,7 @@ class _MyHomePageState extends State<MyHomePage> {
       ),
       floatingActionButton: FloatingActionButton(
         onPressed: _incrementCounter,
-        tooltip: 'Increment',
+        tooltip: 'زيادة',
         child: const Icon(Icons.add),
       ),
     );

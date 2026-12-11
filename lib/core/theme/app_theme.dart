@@ -9,7 +9,7 @@
 // AppBarThemeData -> AppBarTheme.
 // ============================================================================
 
-import 'package:material_ui/material_ui.dart';
+import 'package:flutter/material.dart';
 
 import 'app_colors.dart';
 import 'app_radii.dart';
@@ -203,10 +203,10 @@ class AppTheme {
 
   /// Flat white card with the thin slate border used across the app.
   static BoxDecoration get cardDecoration => BoxDecoration(
-        color: AppColors.surface,
-        borderRadius: const BorderRadius.all(Radius.circular(AppRadii.card)),
-        border: Border.all(color: AppColors.outline, width: 1),
-      );
+    color: AppColors.surface,
+    borderRadius: const BorderRadius.all(Radius.circular(AppRadii.card)),
+    border: Border.all(color: AppColors.outline, width: 1),
+  );
 
   // Theme -----------------------------------------------------------------
   static ThemeData get light {
