@@ -4,8 +4,13 @@ import 'package:get/get.dart';
 
 import 'package:grauation_project/core/utils/AppScale.dart';
 import 'package:grauation_project/core/theme/theme.dart';
+import 'package:grauation_project/core/utils/myServices.dart';
+import 'package:grauation_project/features/OnboardingScreen/binding/onboarding_binding.dart';
+import 'package:grauation_project/features/OnboardingScreen/view/onboarding_view.dart';
 
-void main() {
+void main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  await initializeservices();
   runApp(const MyApp());
 }
 
@@ -16,6 +21,7 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return GetMaterialApp(
       title: 'Graduation Project',
+      debugShowCheckedModeBanner: false,
       theme: ThemeData.from(colorScheme: AppTheme.light.colorScheme),
       locale: const Locale('ar'),
       supportedLocales: const [Locale('ar'), Locale('en')],
@@ -34,45 +40,8 @@ class MyApp extends StatelessWidget {
           child: child!,
         );
       },
-      home: const MyHomePage(title: 'الرئيسية'),
-    );
-  }
-}
-
-class MyHomePage extends StatefulWidget {
-  const MyHomePage({super.key, required this.title});
-  final String title;
-
-  @override
-  State<MyHomePage> createState() => _MyHomePageState();
-}
-
-class _MyHomePageState extends State<MyHomePage> {
-  int _counter = 0;
-
-  void _incrementCounter() => setState(() => _counter++);
-
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(title: Text(widget.title)),
-      body: Center(
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            const Text('عدد الضغطات:'),
-            Text(
-              '$_counter',
-              style: Theme.of(context).textTheme.headlineMedium,
-            ),
-          ],
-        ),
-      ),
-      floatingActionButton: FloatingActionButton(
-        onPressed: _incrementCounter,
-        tooltip: 'زيادة',
-        child: const Icon(Icons.add),
-      ),
+      initialBinding: OnboardingBinding(),
+      home: OnboardingView(),
     );
   }
 }
