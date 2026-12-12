@@ -1,6 +1,8 @@
 import 'package:get/get.dart';
 import 'package:grauation_project/features/ChooseUsageScreen/binding/choose_usage_binding.dart';
 import 'package:grauation_project/features/ChooseUsageScreen/view/choose_usage_view.dart';
+import 'package:grauation_project/features/LoginScreen/binding/login_binding.dart';
+import 'package:grauation_project/features/LoginScreen/view/login_view.dart';
 import 'package:grauation_project/features/OnboardingScreen/binding/onboarding_binding.dart';
 import 'package:grauation_project/features/OnboardingScreen/view/onboarding_view.dart';
 import 'package:grauation_project/features/SignupPatientScreen/binding/signup_patient_binding.dart';
@@ -37,6 +39,11 @@ class AppPages {
       name: AppRoutes.signupSuccessRoute,
       page: () => const SignupSuccessView(),
       binding: SignupSuccessBinding(),
+    ),
+     GetPage(
+      name: AppRoutes.loginRoute,
+      page: () =>  LoginView(),
+      binding: LoginBinding(),
     ),
   ];
 }

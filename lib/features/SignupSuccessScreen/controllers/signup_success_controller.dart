@@ -1,4 +1,5 @@
 import 'package:get/get.dart';
+import 'package:grauation_project/routes/app_pages.dart';
 
 import '../repo/signup_success_repository.dart';
 
@@ -8,16 +9,9 @@ class SignupSuccessController extends GetxController {
 
   final SignupSuccessRepository _repository;
 
-  /// "ابدأ": closes the sign-up flow and hands over to the app.
-  ///
-  /// TODO(nav): open the main app route here once it exists
   /// (`Get.offAllNamed(...)`); the design does not say which screen comes next.
   Future<void> onStartPressed() async {
     await _repository.markSignupFinished();
-    Get.snackbar(
-      'الشاشة الرئيسية',
-      'الشاشة اللي بعد كده لسه مش متحددة، فالتسجيل اتسجل وخلاص.',
-      snackPosition: SnackPosition.BOTTOM,
-    );
+    Get.offAllNamed(AppRoutes.loginRoute);
   }
 }

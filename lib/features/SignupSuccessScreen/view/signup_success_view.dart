@@ -7,10 +7,6 @@ import '../../../core/theme/app_spacing.dart';
 import '../controllers/signup_success_controller.dart';
 import '../widgets/success_illustration.dart';
 
-/// The confirmation screen: drawing, "حسابك جاهز!" and the "ابدأ" button.
-///
-/// It only reports what the repository already confirmed; it is not shown from
-/// a local guess, see [SignupPatientController.onContinue].
 class SignupSuccessView extends GetView<SignupSuccessController> {
   const SignupSuccessView({super.key});
 

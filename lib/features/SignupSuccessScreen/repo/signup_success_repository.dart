@@ -19,6 +19,8 @@ class SignupSuccessRepository {
   /// Marks the flow as finished and drops the half-done role choice.
   Future<void> markSignupFinished() async {
     await _preferences.setBool(finishedKey, true);
-    await _preferences.remove(roleKey);
+    if ( _preferences.containsKey(roleKey)) {
+      await _preferences.remove(roleKey);
+    }
   }
 }
