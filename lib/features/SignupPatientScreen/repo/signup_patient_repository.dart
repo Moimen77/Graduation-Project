@@ -14,6 +14,6 @@ class SignupPatientRepository {
     String? conditionType,
     required String password,
   }) async {
-    throw const SignupNotConnectedException();
+   // throw const SignupNotConnectedException();
   }
 }
