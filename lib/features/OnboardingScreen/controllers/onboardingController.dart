@@ -9,6 +9,7 @@ class OnboardingController extends GetxController {
   final prefs = Get.find<Myservices>().sharedPref;
   void changePage(int index) {
     currentIndex.value = index;
+    pageController.animateToPage(index, curve: Curves.easeInOut, duration: Duration(milliseconds:300 ));
     update();
   }
 
