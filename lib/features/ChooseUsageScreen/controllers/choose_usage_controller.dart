@@ -1,4 +1,5 @@
 import 'package:get/get.dart';
+import 'package:grauation_project/core/utils/AppSnackPar.dart';
 
 import '../../../routes/app_pages.dart';
 import '../model/user_role.dart';
@@ -28,10 +29,10 @@ class ChooseUsageController extends GetxController {
 
     final UserRole? role = selectedRole.value;
     if (role == null) {
-      Get.snackbar(
+      AppSnackBar.info(
         'اختار الأول',
-        'حدد مين هيستخدم التطبيق عشان نكمل.',
-        snackPosition: SnackPosition.BOTTOM,
+        title: 'حدد مين هيستخدم التطبيق عشان نكمل.',
+        actionLabel: 'رجوع',
       );
       return;
     }
@@ -44,10 +45,10 @@ class ChooseUsageController extends GetxController {
           Get.toNamed(AppRoutes.signupPatientRoute);
         case UserRole.companion:
         case UserRole.doctor:
-          Get.snackbar(
+        AppSnackBar.info(
             'لسه مش جاهز',
-            'شاشة تسجيل ${role.title} لسه متعملتش.',
-            snackPosition: SnackPosition.BOTTOM,
+            title: 'شاشة تسجيل ${role.title} لسه متعملتش.',
+            actionLabel: 'رجوع',
           );
       }
     } finally {

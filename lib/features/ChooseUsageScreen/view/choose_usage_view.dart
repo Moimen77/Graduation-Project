@@ -55,16 +55,14 @@ class ChooseUsageView extends GetView<ChooseUsageController> {
               Obx(
                 () => SizedBox(
                   height: 60,
-                  child: FilledButtonWidget(text: 'متابعة', onPressed: () => controller.isBusy.value ? null : controller.onContinue)),
+                  child: FilledButtonWidget(text: 'متابعة', onPressed: controller.isBusy.value ? null : controller.onContinue)),
               ),
             ],
                       ),
                     ),
       ),
       );
-                   
-                
-                
+                         
   }
 
 }
