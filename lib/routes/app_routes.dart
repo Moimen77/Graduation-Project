@@ -1,6 +1,8 @@
 import 'package:get/get.dart';
 import 'package:grauation_project/features/ChooseUsageScreen/binding/choose_usage_binding.dart';
 import 'package:grauation_project/features/ChooseUsageScreen/view/choose_usage_view.dart';
+import 'package:grauation_project/features/HomeScreen/binding/home_binding.dart';
+import 'package:grauation_project/features/HomeScreen/view/home_view.dart';
 import 'package:grauation_project/features/LoginScreen/binding/login_binding.dart';
 import 'package:grauation_project/features/LoginScreen/view/login_view.dart';
 import 'package:grauation_project/features/OnboardingScreen/binding/onboarding_binding.dart';
@@ -44,6 +46,11 @@ class AppPages {
       name: AppRoutes.loginRoute,
       page: () =>  LoginView(),
       binding: LoginBinding(),
+    ),
+    GetPage(
+      name: AppRoutes.homeRoute,
+      page: () =>  const HomeView(),
+      binding: HomeBinding(), 
     ),
   ];
 }

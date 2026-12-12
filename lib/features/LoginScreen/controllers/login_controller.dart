@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:grauation_project/routes/app_pages.dart';
 
 import '../../../core/enums/faliure.dart';
 import '../../../core/utils/AppSnackPar.dart';
@@ -73,12 +74,11 @@ class LoginController extends GetxController {
 
     isBusy.value = true;
     try {
-      await _repository.login(
-        email: emailController.text.trim(),
-        password: passwordController.text,
-      );
-      // TODO(route): open the home screen once it exists in AppPages. There is
-      // no home route in the app yet, so nothing is pushed here on success.
+     // await _repository.login(
+     //   email: emailController.text.trim(),
+     //   password: passwordController.text,
+     // );
+      Get.toNamed(AppRoutes.homeRoute);
     } on Failure catch (failure) {
       AppSnackBar.failure(failure);
     } finally {

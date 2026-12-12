@@ -5,4 +5,5 @@ abstract class AppRoutes {
   static const String signupPatientRoute = '/signup-patient';
   static const String signupSuccessRoute = '/signup-success';
   static const String loginRoute = '/login';
+  static const String homeRoute = '/home';
 }

@@ -1,7 +1,6 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:get/get.dart';
-
+import 'package:flutter/material.dart';
 import 'package:grauation_project/core/utils/AppScale.dart';
 import 'package:grauation_project/core/theme/theme.dart';
 import 'package:grauation_project/core/utils/myServices.dart';
