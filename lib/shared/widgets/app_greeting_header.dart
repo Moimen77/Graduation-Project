@@ -4,8 +4,6 @@ import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_radii.dart';
 import '../../core/theme/app_sizes.dart';
 import '../../core/theme/app_spacing.dart';
-import '../../core/theme/app_theme.dart';
-
 /// The greeting card at the top of the home screen: white, 12 radius, soft
 /// shadow, title on the right and a bordered icon button on the left.
 class AppGreetingHeader extends StatelessWidget {
@@ -42,7 +40,6 @@ class AppGreetingHeader extends StatelessWidget {
           Text(
             title,
             style: const TextStyle(
-              fontFamily: AppTheme.fontFamily,
               fontSize: 22,
               fontWeight: FontWeight.w700,
               color: AppColors.navy,

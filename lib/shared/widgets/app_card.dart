@@ -1,8 +1,8 @@
+import 'package:grauation_project/core/theme/appTheme.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_spacing.dart';
-import '../../core/theme/app_theme.dart';
 
 /// White card, 1 px slate border, 12 radius. The home screen uses these in a
 /// two column grid (171 x 120 at a 390 px width, 12 px gap).

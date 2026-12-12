@@ -2,7 +2,6 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_sizes.dart';
-import '../../core/theme/app_theme.dart';
 
 /// Bottom navigation bar from the design: flat white strip with a thin top
 /// border, icon above label, blue when selected and grey otherwise. This is a
@@ -56,7 +55,6 @@ class AppBottomNav extends StatelessWidget {
                       Text(
                         items[i].label,
                         style: TextStyle(
-                          fontFamily: AppTheme.fontFamily,
                           fontSize: 16,
                           fontWeight:
                               selected ? FontWeight.w700 : FontWeight.w500,

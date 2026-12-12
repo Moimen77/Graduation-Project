@@ -1,8 +1,5 @@
 import 'package:material_ui/material_ui.dart';
-
 import '../../core/theme/app_colors.dart';
-import '../../core/theme/app_theme.dart';
-
 /// The "ب اللمس / ب الكلام" style toggle: pill, 2 px border, pale fill,
 /// teal border when selected.
 class AppChoiceChip extends StatelessWidget {
@@ -36,7 +33,6 @@ class AppChoiceChip extends StatelessWidget {
             : AppColors.chipUnselected;
       }),
       labelStyle: TextStyle(
-        fontFamily: AppTheme.fontFamily,
         fontSize: 22,
         fontWeight: selected ? FontWeight.w700 : FontWeight.w600,
         color: AppColors.navy,
