@@ -1,6 +1,8 @@
 import 'package:get/get.dart';
 import 'package:grauation_project/features/OnboardingScreen/binding/onboarding_binding.dart';
 import 'package:grauation_project/features/OnboardingScreen/view/onboarding_view.dart';
+import 'package:grauation_project/features/WelcomeScreen/binding/welcome_binding.dart';
+import 'package:grauation_project/features/WelcomeScreen/view/welcome_view.dart';
 import 'package:grauation_project/routes/app_pages.dart';
 
 class AppPages {
@@ -9,6 +11,11 @@ class AppPages {
       name: AppRoutes.onboarding,
       page: () => OnboardingView(),
       binding: OnboardingBinding(),
+    ),
+    GetPage(
+      name: AppRoutes.welcome,
+      page: ()  => WelcomeView(),
+      binding: WelcomeBinding(),
     ),
   ];
 }

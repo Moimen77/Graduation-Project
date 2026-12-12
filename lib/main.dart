@@ -7,6 +7,7 @@ import 'package:grauation_project/core/theme/theme.dart';
 import 'package:grauation_project/core/utils/myServices.dart';
 import 'package:grauation_project/features/OnboardingScreen/binding/onboarding_binding.dart';
 import 'package:grauation_project/features/OnboardingScreen/view/onboarding_view.dart';
+import 'package:grauation_project/routes/app_routes.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -32,7 +33,7 @@ class MyApp extends StatelessWidget {
       ],
       builder: (context, child) {
         final scale = AppScale.of(context);
-        final theme = Theme.of(context);
+        final theme = AppTheme.light;
         return Theme(
           data: theme.copyWith(
             textTheme: theme.textTheme.apply(fontSizeFactor: scale),
@@ -42,6 +43,7 @@ class MyApp extends StatelessWidget {
       },
       initialBinding: OnboardingBinding(),
       home: OnboardingView(),
+      getPages: AppPages.routes,
     );
   }
 }

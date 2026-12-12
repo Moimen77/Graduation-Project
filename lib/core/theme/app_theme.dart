@@ -1,14 +1,3 @@
-// ============================================================================
-// AppTheme · Graduation Project (Flutter, Material 3, Arabic / RTL)
-//
-// Source of truth: the Figma file "Graduation Project"
-//   https://www.figma.com/design/yo3RAAb8SH4AewPZs7JX4i/Graduation-Project
-//
-// Written against Flutter 3.35+ (the *ThemeData component types). On an older
-// SDK swap InputDecorationThemeData -> InputDecorationTheme and
-// AppBarThemeData -> AppBarTheme.
-// ============================================================================
-
 import 'package:flutter/material.dart';
 
 import 'app_colors.dart';

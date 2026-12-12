@@ -4,6 +4,7 @@ import 'package:grauation_project/features/OnboardingScreen/data/onboardingmodel
 import 'package:grauation_project/features/OnboardingScreen/widgets/GroupDouts.dart';
 import 'package:grauation_project/features/OnboardingScreen/widgets/SwitchedPages.dart';
 import 'package:grauation_project/features/OnboardingScreen/widgets/onboardingButton.dart';
+import 'package:grauation_project/routes/app_pages.dart';
 import 'package:grauation_project/shared/widgets/AppSkipButton.dart';
 import 'package:flutter/material.dart';
 class OnboardingView extends GetView<OnboardingController> {
@@ -44,22 +45,23 @@ class OnboardingView extends GetView<OnboardingController> {
                                 children: [
                                   Expanded(child: AppSkipButton(onPressed: () {})),
                                   SizedBox(width: Get.width * 0.03),
-                                  Expanded(child: Onboardingbutton(text: 'التالي')),
+                                  Expanded(child:FilledButtonWidget(text: 'التالي', onPressed: (){
+                                    controller.next();
+                                  },)),
                                 ],
                               ),
-                              
                             ):Padding(
                               padding: const EdgeInsets.symmetric(horizontal: 12),
                               child: SizedBox(
                                 height: Get.height * 0.07,
-                                child: Onboardingbutton(text: 'المتابعه للتسجيل')),
+                                child: FilledButtonWidget(text: 'المتابعه للتسجيل', onPressed: (){
+                                 Get.toNamed(AppRoutes.welcome);
+                                })),
                             )
                         
                         ),
                           
                     ],
-                
-              
               ),
             ),
           ),
