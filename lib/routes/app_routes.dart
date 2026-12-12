@@ -1,4 +1,6 @@
 import 'package:get/get.dart';
+import 'package:grauation_project/features/ChooseUsageScreen/binding/choose_usage_binding.dart';
+import 'package:grauation_project/features/ChooseUsageScreen/view/choose_usage_view.dart';
 import 'package:grauation_project/features/OnboardingScreen/binding/onboarding_binding.dart';
 import 'package:grauation_project/features/OnboardingScreen/view/onboarding_view.dart';
 import 'package:grauation_project/features/WelcomeScreen/binding/welcome_binding.dart';
@@ -16,6 +18,11 @@ class AppPages {
       name: AppRoutes.welcome,
       page: ()  => WelcomeView(),
       binding: WelcomeBinding(),
+    ),
+    GetPage(
+      name: AppRoutes.chooseUsage,
+      page: () => ChooseUsageView(),
+      binding: ChooseUsageBinding(),
     ),
   ];
 }

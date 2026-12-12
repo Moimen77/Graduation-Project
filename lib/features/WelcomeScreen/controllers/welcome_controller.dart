@@ -11,7 +11,7 @@ class WelcomeController extends GetxController {
   /// True while a destination is opening, so a double tap can't push twice.
   final RxBool isBusy = false.obs;
 
-  Future<void> onCreateAccount() => _open(AppRoutes.signUpRoute);
+  Future<void> onCreateAccount() => _open(AppRoutes.chooseUsage);
 
   Future<void> onLogin() => _open(AppRoutes.loginRoute);
 
